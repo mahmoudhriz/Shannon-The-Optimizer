@@ -67,7 +67,7 @@ def _messages(question):
 def _appel(question, modele):
     r = requests.post(f"{C.OLLAMA_URL}/api/chat", timeout=C.SLM_TIMEOUT, json={
         "model": modele, "messages": _messages(question), "stream": False,
-        "format": SCHEMA, "think": False, "options": {"temperature": 0},
+        "format": SCHEMA, "think": False, "keep_alive": "30m", "options": {"temperature": 0},
     })
     r.raise_for_status()
     return r.json()["message"]["content"]
@@ -105,7 +105,7 @@ def analyser(question, modele=None):
         try:
             f = valider(_appel(question, modele))
             return f, {"modele": modele, "duree_s": round(time.time() - debut, 2),
-                       "essais": essai, "json_valide": True, "erreur": None}
+                       "essais": essai, "json_valide": True, "erreur": erreur}
         except (ValueError, KeyError, json.JSONDecodeError, requests.RequestException) as e:
             erreur = str(e)
     return dict(C.FORMULAIRE_DEFAUT), {"modele": modele, "duree_s": round(time.time() - debut, 2),
