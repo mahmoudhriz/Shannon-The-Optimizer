@@ -4,6 +4,10 @@
 le LLM **suffisant** dont l'impact environnemental **estimé** est le plus faible.
 Projet du hackathon MindShift 3.0 (GDSC), thème Data Science et IA durable.
 
+## Démo et présentation
+- Vidéo de démonstration : [`demo video/`](<demo video/GreenPick - Google Chrome 2026-12-06 05-56-45.mp4>)
+- Présentation : [`GreenPick_presentation.pptx`](GreenPick_presentation.pptx)
+
 ## Comment ça marche
 1. L'utilisateur écrit sa question. Il n'y a aucun réglage.
 2. Si la conversation est longue (plus de 2000 tokens), un petit LLM local résume l'ancien historique (`resume.py`).
