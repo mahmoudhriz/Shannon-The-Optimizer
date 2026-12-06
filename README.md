@@ -6,7 +6,7 @@ Projet du hackathon MindShift 3.0 (GDSC), thème Data Science et IA durable.
 
 ## Démo et présentation
 - Vidéo de démonstration : [`demo video/`](<demo video/GreenPick - Google Chrome 2026-12-06 05-56-45.mp4>)
-- Présentation : [`GreenPick_presentation.pptx`](GreenPick_presentation.pptx)
+- Présentation : [`GreenPick_presentation.pdf`](GreenPick_presentation.pdf) (version PowerPoint : [`GreenPick_presentation.pptx`](GreenPick_presentation.pptx))
 
 ## Comment ça marche
 1. L'utilisateur écrit sa question. Il n'y a aucun réglage.
@@ -116,6 +116,7 @@ Classificateur et sobriété : voir `resultats/` après `python evaluation.py cl
 ## Déclaration des données externes
 - Jeu officiel MindShift 3.0 : `master_environmental_dataset.csv`.
 - Liste publique des modèles OpenRouter (`https://openrouter.ai/api/v1/models`, consultée le 2026-12-06) : identifiants seulement, aucun score.
+- Jegham et al., 2025 : cité dans la présentation (écart d'énergie de 65× entre modèles, formules d'estimation de l'énergie, de l'eau et du carbone). Aucun score de performance n'en est tiré.
 - Aucune autre source de score n'est utilisée pour l'instant. Toute source ajoutée sera listée ici avec son URL et sa date.
 
 ## Licence
