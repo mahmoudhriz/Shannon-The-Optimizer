@@ -1,0 +1,5 @@
+pandas>=2.2
+requests>=2.31
+streamlit>=1.40
+python-dotenv>=1.0
+tiktoken>=0.7
