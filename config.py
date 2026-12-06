@@ -39,7 +39,11 @@ AGREGATION_IMPACT = "mean"
 LONGUEURS = {"Short": 300, "Medium": 1000, "Long": 1500, "Extra Long": 2000}
 
 # --- Décision ---
-SEUILS = {1: 0.60, 2: 0.75, 3: 0.90}   # score normalisé minimal par note (à tester)
+# Seuils : "quantiles" (par compétence, calculés sur les scores normalisés de tous les modèles)
+# ou "fixes" (même score normalisé pour toutes les compétences).
+SEUILS_MODE = "quantiles"
+SEUILS_QUANTILES = {1: 0.25, 2: 0.50, 3: 0.80}   # note 1 >= 25e centile, etc.
+SEUILS = {1: 0.60, 2: 0.75, 3: 0.90}              # seuils fixes (ancienne règle)
 DELAI_URGENT = 5.0     # secondes
 DELAI_NORMAL = 30.0    # secondes
 

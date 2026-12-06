@@ -1,5 +1,5 @@
 question,code,science,maths,instructions,long_document,general,length,urgent,valide_par_equipe
-"Bonjour, comment tu vas ?",0,0,0,0,0,1,Short,false,
+"Bonjour, comment tu vas ?",0,0,0,0,0,0,Short,false,
 "Quelle est la capitale de l'Australie ?",0,0,0,0,0,1,Short,false,
 "Donne-moi trois idées de cadeau pour l'anniversaire de ma mère.",0,0,0,0,0,1,Short,false,
 "Rédige un e-mail poli pour demander un délai à mon professeur.",0,0,0,0,0,2,Medium,false,
@@ -39,3 +39,4 @@ question,code,science,maths,instructions,long_document,general,length,urgent,val
 "Écris une fonction qui calcule le n-ième nombre de Fibonacci modulo 10^9+7 en O(log n).",2,0,2,0,0,0,Medium,false,
 "Je suis pressé : quelle est la formule de l'aire d'un cercle ?",0,0,1,0,0,0,Short,true,
 "Raconte-moi une histoire courte pour endormir un enfant de 5 ans.",0,0,0,0,0,1,Medium,false,
+"Merci beaucoup pour ton aide !",0,0,0,0,0,0,Short,false,

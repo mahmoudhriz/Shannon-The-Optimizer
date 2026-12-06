@@ -1,5 +1,6 @@
 """Métriques de GreenPick.
 
+  python evaluation.py seuils          compare 3 jeux de seuils (gain carbone, compétence)
   python evaluation.py strategies      compare 4 stratégies (sur les étiquettes de l'équipe)
   python evaluation.py classificateur  précision du SLM (qwen3.5:4b vs qwen3.5:2b)
   python evaluation.py sobriete        tokens de sortie avec / sans prompt de sobriété
@@ -12,7 +13,7 @@ import json
 import random
 import pandas as pd
 import config as C
-from decision import evaluer
+from decision import evaluer, calculer_seuils
 
 OUT = C.ROOT / "resultats"
 COMPS = list(C.COMPETENCES)
@@ -85,6 +86,43 @@ def strategies():
     return resume
 
 
+JEUX_SEUILS = {
+    "fixes 0,60 / 0,75 / 0,90": ("fixes", {1: 0.60, 2: 0.75, 3: 0.90}),
+    "quantiles 25 / 50 / 80 (retenu)": ("quantiles", {1: 0.25, 2: 0.50, 3: 0.80}),
+    "quantiles 50 / 70 / 90 (strict)": ("quantiles", {1: 0.50, 2: 0.70, 3: 0.90}),
+}
+
+
+def comparer_seuils():
+    """Gain carbone et compétence conservée de GreenPick pour 3 jeux de seuils."""
+    q = charger_questions()
+    lignes = []
+    for nom, (mode, valeurs) in JEUX_SEUILS.items():
+        seuils = calculer_seuils(mode, valeurs)
+        for _, l in q.iterrows():
+            d = evaluer(formulaire_etiquete(l), seuils=seuils)
+            lignes.append({"jeu": nom, "question": l["question"][:60], "modele": d["choix"],
+                           "gain_carbone_%": d["gains"]["carbone_g"],
+                           "competence_conservee_%": d["gains"]["competence_conservee"],
+                           "nb_candidats": len(d["candidats"]),
+                           "repli": any("seuils" in a for a in d["alertes"])})
+    res = pd.DataFrame(lignes)
+    OUT.mkdir(exist_ok=True)
+    res.to_csv(OUT / "seuils_detail.csv", index=False)
+    bilan = res.groupby("jeu", sort=False).agg(
+        gain_carbone_pct=("gain_carbone_%", "mean"),
+        competence_conservee_pct=("competence_conservee_%", "mean"),
+        candidats_moyens=("nb_candidats", "mean"),
+        questions_sans_candidat=("repli", "sum"),
+        modeles_differents=("modele", "nunique")).round(1)
+    bilan.to_csv(OUT / "seuils.csv")
+    print(f"\n=== 3 jeux de seuils ({len(q)} questions étiquetées, impacts estimés) ===")
+    print(bilan.to_string())
+    print("Compétence conservée : moyenne des questions où le modèle choisi a un score "
+          "(une question triviale peut choisir un modèle sans score « general »).")
+    return bilan
+
+
 def classificateur(modeles=None):
     from analyseur import analyser
     q = charger_questions()
@@ -151,6 +189,8 @@ def sobriete(n=10):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "strategies"
+    if cmd in ("seuils", "tout"):
+        comparer_seuils()
     if cmd in ("strategies", "tout"):
         strategies()
     if cmd in ("classificateur", "tout"):

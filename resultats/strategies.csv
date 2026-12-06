@@ -1,5 +1,5 @@
 strategie,modeles_suffisants_pct,competence_conservee_pct,carbone_g,energie_wh,eau_ml,gain_carbone_pct,gain_energie_pct,gain_eau_pct,gain_net_carbone_pct
-toujours le meilleur,97.5,100.0,5.63,11.51,66.69,0.0,0.0,0.0,0.0
-aléatoire parmi candidats,97.5,81.56,1.67,4.88,21.55,55.95,50.7,54.72,55.95
-plus sobre sans contrainte,5.0,34.53,0.04,0.14,0.72,98.9,98.64,98.6,98.9
-GreenPick,97.5,79.13,0.77,2.41,10.28,77.8,74.95,77.43,75.91
+toujours le meilleur,100.0,100.0,5.51,11.3,65.38,0.0,0.0,0.0,0.0
+aléatoire parmi candidats,100.0,66.94,1.78,4.41,22.46,50.91,52.07,50.38,50.91
+plus sobre sans contrainte,46.34,34.31,0.04,0.14,0.71,98.88,98.63,98.58,98.88
+GreenPick,100.0,57.08,0.31,1.1,3.05,93.47,91.31,95.26,91.49

@@ -33,7 +33,8 @@ Compétences (note 0 à 3) :
 
 Notes : 0 = pas nécessaire, 1 = basique, 2 = intermédiaire, 3 = expert.
 Donne le niveau MINIMAL suffisant. Au maximum 2 compétences supérieures à 0.
-Si aucune compétence précise n'est nécessaire, mets seulement general entre 1 et 3.
+Demande triviale (salutation, remerciement, petite conversation) : TOUTES les notes à 0.
+Sinon, si aucune compétence précise n'est nécessaire, mets seulement general entre 1 et 3.
 
 length = longueur de réponse utile : Short (~300 tokens, réponse brève),
 Medium (~1000), Long (~1500), Extra Long (~2000, document détaillé).
@@ -41,6 +42,9 @@ urgent = true seulement si l'utilisateur dit qu'il est pressé ou que c'est urge
 
 EXEMPLES = [
     ("Bonjour, ça va ?",
+     {"code": 0, "science": 0, "maths": 0, "instructions": 0, "long_document": 0,
+      "general": 0, "length": "Short", "urgent": False}),
+    ("Quelle est la capitale du Canada ?",
      {"code": 0, "science": 0, "maths": 0, "instructions": 0, "long_document": 0,
       "general": 1, "length": "Short", "urgent": False}),
     ("Écris une fonction Python qui trie une liste de dictionnaires par date, avec des tests.",
@@ -91,9 +95,7 @@ def valider(texte):
     actives = sorted((c for c in COMPETENCES if f[c] > 0), key=lambda c: -f[c])
     for c in actives[C.MAX_COMPETENCES:]:
         f[c] = 0
-    if not actives:
-        f["general"] = 1
-    return f
+    return f   # toutes les notes à 0 = question triviale (tout modèle admissible)
 
 
 def analyser(question, modele=None):

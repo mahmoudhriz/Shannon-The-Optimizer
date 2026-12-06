@@ -18,9 +18,22 @@ def charger():
 
 
 def besoins(formulaire):
-    """Compétences demandées {competence: note}. Rien de précis -> general = 1."""
-    b = {c: int(formulaire.get(c, 0)) for c in C.COMPETENCES if int(formulaire.get(c, 0)) > 0}
-    return b or {"general": 1}
+    """Compétences demandées {competence: note}. Vide = question triviale."""
+    return {c: int(formulaire.get(c, 0)) for c in C.COMPETENCES if int(formulaire.get(c, 0)) > 0}
+
+
+def calculer_seuils(mode=None, valeurs=None):
+    """Seuils {competence: {note: score_norm minimal}}.
+    quantiles : valeurs = {note: quantile}, calculé par compétence sur tous les modèles notés.
+    fixes     : valeurs = {note: score_norm}, identique pour toutes les compétences."""
+    scores, _, _ = charger()
+    mode = mode or C.SEUILS_MODE
+    if mode == "quantiles":
+        valeurs = valeurs or C.SEUILS_QUANTILES
+        return {c: {n: float(scores[c].dropna().quantile(q)) for n, q in valeurs.items()}
+                for c in C.COMPETENCES}
+    valeurs = valeurs or C.SEUILS
+    return {c: dict(valeurs) for c in C.COMPETENCES}
 
 
 def table_impacts(tokens):
@@ -34,24 +47,30 @@ def table_impacts(tokens):
     return t.set_index("modele")
 
 
-def evaluer(formulaire):
-    """Retourne un dict : choix, candidats (DataFrame), référence, gains, alertes."""
+def evaluer(formulaire, seuils=None):
+    """Retourne un dict : choix, candidats (DataFrame), référence, gains, alertes.
+    seuils : résultat de calculer_seuils() (par défaut, la règle de config.py)."""
     scores, sources, _ = charger()
+    seuils = seuils or calculer_seuils()
     length = formulaire.get("length", "Medium")
     tokens = C.LONGUEURS.get(length, C.LONGUEURS["Medium"])
     demande = besoins(formulaire)
+    triviale = not demande
     delai_max = C.DELAI_URGENT if formulaire.get("urgent") else C.DELAI_NORMAL
     alertes = []
 
     imp = table_impacts(tokens)
-    comps = list(demande)
+    # Question triviale : tout modèle est admissible. La compétence « general » sert
+    # seulement à désigner la référence et à mesurer la compétence conservée.
+    comps = list(demande) or ["general"]
     tab = imp.join(scores.reindex(columns=comps), how="left")
-    # Modèle sans score pour une compétence demandée : non retenu
-    tab = tab.dropna(subset=comps)
-    tab["score_moyen"] = tab[comps].mean(axis=1)
     tab["passe_seuils"] = True
-    for c, note in demande.items():
-        tab["passe_seuils"] &= tab[c] >= C.SEUILS[note]
+    if not triviale:
+        # Modèle sans score pour une compétence demandée : non retenu
+        tab = tab.dropna(subset=comps)
+        for c, note in demande.items():
+            tab["passe_seuils"] &= tab[c] >= seuils[c][note]
+    tab["score_moyen"] = tab[comps].mean(axis=1)
     tab["passe_delai"] = tab["delai_s"] <= delai_max
 
     candidats = tab[tab["passe_seuils"] & tab["passe_delai"]]
@@ -71,7 +90,9 @@ def evaluer(formulaire):
                         "delai_s", "passe_seuils", "passe_delai"]
     tab = tab[colonnes].sort_values(["passe_seuils", "impact"], ascending=[False, True])
     src = sources.reindex(index=[choix], columns=comps).iloc[0].to_dict()
-    return {"choix": choix, "tokens": tokens, "besoins": demande, "delai_max": delai_max,
+    seuils_utilises = {c: round(seuils[c][n], 3) for c, n in demande.items()}
+    return {"choix": choix, "tokens": tokens, "besoins": demande, "triviale": triviale,
+            "seuils": seuils_utilises, "delai_max": delai_max,
             "candidats": candidats.index.tolist(), "table": tab, "reference": reference,
             "gains": gains, "sources_choix": src, "alertes": alertes}
 
@@ -80,7 +101,9 @@ def calculer_gains(tab, choix, reference):
     """Gains estimés (%) du modèle choisi par rapport à la référence (le plus compétent)."""
     r, c = tab.loc[reference], tab.loc[choix]
     g = {k: round(100 * (1 - c[k] / r[k]), 1) for k in ["carbone_g", "energie_wh", "eau_ml"]}
-    g["competence_conservee"] = round(100 * c["score_moyen"] / r["score_moyen"], 1)
+    # Score absent (possible pour une question triviale) : compétence conservée inconnue
+    g["competence_conservee"] = (None if pd.isna(c["score_moyen"])
+                                 else round(100 * c["score_moyen"] / r["score_moyen"], 1))
     g["choix"] = {k: float(c[k]) for k in ["carbone_g", "energie_wh", "eau_ml"]}
     g["reference"] = {k: float(r[k]) for k in ["carbone_g", "energie_wh", "eau_ml"]}
     return g
@@ -88,6 +111,7 @@ def calculer_gains(tab, choix, reference):
 
 if __name__ == "__main__":
     exemples = [
+        {"length": "Short", "urgent": False},
         {"code": 2, "length": "Medium", "urgent": False},
         {"maths": 3, "length": "Long", "urgent": False},
         {"general": 1, "length": "Short", "urgent": True},

@@ -36,7 +36,7 @@ Sans clé OpenRouter, la réponse est donnée par le modèle local, et l'interfa
 | `data/impacts.csv` | carbone (gCO2e), énergie (Wh), eau (mL, site et source), délai du premier token, par modèle et par longueur |
 | `data/non_couverts.csv` | couples modèle × compétence sans score |
 | `data/openrouter_ids.csv` | identifiants OpenRouter, vérifiés sur la liste publique de l'API le 2026-12-06 |
-| `data/questions_test.csv` | 40 questions de test étiquetées (**brouillon à valider par l'équipe**) |
+| `data/questions_test.csv` | 41 questions de test étiquetées (**brouillon à valider par l'équipe**) |
 
 **Impacts (estimés).** Pour chaque modèle et chaque longueur, on fait la moyenne des colonnes `Mean Combined Carbon/Energy/Water (Site & Source)` sur tous les instantanés. Cette moyenne correspond à la colonne `Impact` de la base de l'équipe (corrélation de 0,988 avec le carbone). Option `AGREGATION_IMPACT = "last"` dans `config.py`. 30 lignes n'ont pas d'impact (la plupart à 2000 tokens) : les modèles concernés sont exclus à cette longueur.
 
@@ -55,7 +55,8 @@ Couverture : 387 scores pour 78 modèles. Sans aucun score : GPT-4, Grok 3, Grok
 Pour compléter un score, ajouter une ligne dans `data/scores_publics.csv` (`modele,competence,score,url,date`, ou `source=mesure interne`), puis relancer `build_profiles.py`.
 
 ## Décision
-- Seuils sur le score normalisé : note 1 → 0,60 ; note 2 → 0,75 ; note 3 → 0,90.
+- **Question triviale** (toutes les notes à 0 : salutation, remerciement) : tout modèle est admissible, et on prend le plus sobre.
+- **Seuils par quantiles**, calculés pour chaque compétence sur les scores normalisés de tous les modèles notés : note 1 ≥ 25e centile, note 2 ≥ 50e, note 3 ≥ 80e. Les seuils fixes (0,60 / 0,75 / 0,90) restent disponibles avec `SEUILS_MODE = "fixes"`.
 - Délai du premier token : 5 s maximum si la question est urgente, 30 s sinon.
 - Impact = (carbone/carbone_max + énergie/énergie_max + eau/eau_max) / 3, avec les maximums pris sur tous les modèles à la même longueur.
 - Aucun candidat : on relâche le délai, puis on prend le modèle le plus compétent, et on le signale.
@@ -71,17 +72,31 @@ Vise au maximum {n_tokens} tokens.
 `max_tokens` = n_tokens × 1,5, plus 2000 tokens pour les modèles qui raisonnent. Mesure : `python evaluation.py sobriete`.
 
 ## Résultats (impacts estimés)
-`python evaluation.py strategies` : 40 questions de test, formulaires étiquetés, moyenne par question.
+Les mesures portent sur les 41 questions de test, avec les formulaires étiquetés, en moyenne par question. Ces étiquettes sont encore un brouillon à valider.
+
+`python evaluation.py seuils` compare trois jeux de seuils :
+
+| jeu de seuils | gain carbone | compétence conservée | candidats moyens | questions sans candidat |
+|---|---|---|---|---|
+| fixes 0,60 / 0,75 / 0,90 | −79,0 % | 76,9 % | 15,3 | 1 |
+| **quantiles 25 / 50 / 80 (retenu)** | **−93,5 %** | 57,1 % | 25,7 | 0 |
+| quantiles 50 / 70 / 90 (strict) | −84,0 % | 74,7 % | 15,7 | 0 |
+
+La compétence conservée compare le modèle choisi au modèle le plus compétent. Les questions triviales la font baisser : le modèle le plus sobre a peu de score « general », et ce n'est pas nécessaire pour répondre à « Salut ».
+
+`python evaluation.py strategies` compare quatre stratégies, avec les quantiles 25 / 50 / 80 :
 
 | stratégie | modèle suffisant | compétence conservée | carbone (g) | gain carbone |
 |---|---|---|---|---|
-| toujours le meilleur | 97,5 % | 100 % | 5,63 | 0 % |
-| aléatoire parmi candidats | 97,5 % | 81,6 % | 1,67 | −56,0 % |
-| plus sobre sans contrainte | 5 % | 34,5 % | 0,04 | −98,9 % |
-| **GreenPick** | **97,5 %** | 79,1 % | **0,77** | **−77,8 %** |
+| toujours le meilleur | 100 % | 100 % | 5,51 | 0 % |
+| aléatoire parmi candidats | 100 % | 66,9 % | 1,78 | −50,9 % |
+| plus sobre sans contrainte | 46,3 % | 34,3 % | 0,04 | −98,9 % |
+| **GreenPick** | **100 %** | 57,1 % | **0,31** | **−93,5 %** |
 
-Gain net GreenPick (SLM inclus) : −75,9 % de carbone. *Approximation :* aucun SLM local de 2 à 4 B n'est dans le jeu, donc l'appel au SLM est estimé par Llama 3.2 3B à 300 tokens, ce qui le surestime.
+Gain net GreenPick (SLM inclus) : −91,5 % de carbone. *Approximation :* aucun SLM local de 2 à 4 B n'est dans le jeu, donc l'appel au SLM est estimé par Llama 3.2 3B à 300 tokens, ce qui le surestime.
 Le résumé réduit les tokens **d'entrée**. Le jeu de données modélise les longueurs de **sortie**, donc nous rapportons les tokens économisés sans en déduire un gain environnemental.
+
+Démo : `python demo_questions.py` montre le formulaire et le modèle choisi pour 5 questions types.
 
 Classificateur et sobriété : voir `resultats/` après `python evaluation.py classificateur` et `python evaluation.py sobriete`.
 
@@ -89,7 +104,7 @@ Classificateur et sobriété : voir `resultats/` après `python evaluation.py cl
 - Les impacts sont des estimations du jeu officiel. Ils ne mesurent pas notre usage réel.
 - Via OpenRouter, l'hébergeur peut différer de celui du jeu (par exemple Llama sur AWS dans le jeu). Ce point est noté dans `data/openrouter_ids.csv`.
 - Plusieurs modèles du jeu ne sont plus proposés par OpenRouter (Gemini 2.5, Claude 3.x, Grok 3...). Dans ce cas, GreenPick répond avec le candidat accessible le plus sobre et l'affiche.
-- Les seuils sont à calibrer sur davantage de questions.
+- Les quantiles sont à confirmer sur davantage de questions validées par l'équipe.
 
 ## Déclaration des données externes
 - Jeu officiel MindShift 3.0 : `master_environmental_dataset.csv`.

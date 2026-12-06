@@ -1,0 +1,124 @@
+jeu,question,modele,gain_carbone_%,competence_conservee_%,nb_candidats,repli
+"fixes 0,60 / 0,75 / 0,90","Bonjour, comment tu vas ?",Llama 4 Maverick,98.1,25.7,71,False
+"fixes 0,60 / 0,75 / 0,90",Quelle est la capitale de l'Australie ?,GPT-5.1,67.5,61.4,8,False
+"fixes 0,60 / 0,75 / 0,90",Donne-moi trois idées de cadeau pour l'anniversaire de ma mè,GPT-5.1,67.5,61.4,8,False
+"fixes 0,60 / 0,75 / 0,90",Rédige un e-mail poli pour demander un délai à mon professeu,GPT-5.1 (high),0.0,100.0,3,False
+"fixes 0,60 / 0,75 / 0,90",Explique les causes de la Première Guerre mondiale.,Claude 4 Opus,26.6,77.1,2,False
+"fixes 0,60 / 0,75 / 0,90",Rédige un plan détaillé de dissertation sur la liberté d'exp,Claude 4.1 Opus,0.0,100.0,0,True
+"fixes 0,60 / 0,75 / 0,90",Traduis en anglais : « Le train part à huit heures. »,GPT-5.1,67.5,61.4,8,False
+"fixes 0,60 / 0,75 / 0,90",Urgent : comment dire « merci pour votre patience » en espag,GPT-5.1,67.5,61.4,1,False
+"fixes 0,60 / 0,75 / 0,90",Quels conseils pour bien préparer un entretien d'embauche ?,GPT-5.1 (high),0.0,100.0,3,False
+"fixes 0,60 / 0,75 / 0,90",Écris une fonction Python qui inverse une chaîne de caractèr,Grok 3 mini Reasoning (high),97.9,77.8,26,False
+"fixes 0,60 / 0,75 / 0,90",Corrige cette erreur : TypeError: 'NoneType' object is not s,Gemini 2.5 Flash (Vertex),96.6,77.8,15,False
+"fixes 0,60 / 0,75 / 0,90","Écris une API REST en FastAPI avec authentification JWT, bas",o4-mini (high),92.9,100.0,2,False
+"fixes 0,60 / 0,75 / 0,90",Explique la différence entre une liste et un tuple en Python,Grok 3 mini Reasoning (high),97.9,77.8,26,False
+"fixes 0,60 / 0,75 / 0,90",Implémente l'algorithme de Dijkstra en C++ avec un tas binai,Kimi K2 Thinking,82.2,94.4,3,False
+"fixes 0,60 / 0,75 / 0,90","Vite, une requête SQL pour compter les clients par ville !",o1-mini,97.6,64.4,4,False
+"fixes 0,60 / 0,75 / 0,90",Écris un script bash qui sauvegarde un dossier chaque nuit a,Gemini 2.5 Flash (Vertex),96.6,77.8,15,False
+"fixes 0,60 / 0,75 / 0,90",Combien font 17 × 23 ?,Grok 3 mini Reasoning (high),97.9,87.6,20,False
+"fixes 0,60 / 0,75 / 0,90",Résous l'équation 2x² - 5x + 3 = 0.,Grok 3 mini Reasoning (high),97.9,87.6,20,False
+"fixes 0,60 / 0,75 / 0,90","Calcule l'intégrale de x·e^x entre 0 et 1, avec les étapes.",Gemini 2.5 Flash (Vertex),96.6,75.3,17,False
+"fixes 0,60 / 0,75 / 0,90",Démontre qu'il existe une infinité de nombres premiers de la,Gemini 2.5 Pro (AI Studio),94.4,90.7,5,False
+"fixes 0,60 / 0,75 / 0,90",Combien de façons de placer 8 tours sur un échiquier sans qu,Gemini 2.5 Flash (Vertex),96.6,75.3,17,False
+"fixes 0,60 / 0,75 / 0,90","Urgent : 15 % de remise sur 84 €, ça fait combien ?",DeepSeek V3 (DeepSeek),78.6,60.3,1,False
+"fixes 0,60 / 0,75 / 0,90",Pourquoi le ciel est-il bleu ?,Llama 4 Maverick,99.1,76.1,39,False
+"fixes 0,60 / 0,75 / 0,90",Explique le fonctionnement de l'ARN messager dans la synthès,Llama 4 Maverick,98.8,76.1,28,False
+"fixes 0,60 / 0,75 / 0,90",Explique l'intrication quantique et le théorème de Bell à un,Gemini 2.5 Pro (AI Studio),89.0,95.4,10,False
+"fixes 0,60 / 0,75 / 0,90",Quelle est la différence entre un virus et une bactérie ?,Llama 4 Maverick,99.1,76.1,39,False
+"fixes 0,60 / 0,75 / 0,90",Calcule l'énergie cinétique d'une voiture de 1200 kg roulant,Grok 3 mini Reasoning (high),97.9,89.2,20,False
+"fixes 0,60 / 0,75 / 0,90",Décris le mécanisme de réaction SN2 et les facteurs qui infl,Llama 4 Maverick,98.8,76.1,28,False
+"fixes 0,60 / 0,75 / 0,90","Écris un poème de exactement 4 vers, chacun de 8 syllabes, s",o3,78.1,94.7,6,False
+"fixes 0,60 / 0,75 / 0,90","Donne-moi 5 mots commençant par « pr », en liste numérotée, ",Llama 3.3 70B,97.0,62.7,26,False
+"fixes 0,60 / 0,75 / 0,90","Réponds uniquement en JSON avec les clés nom, age, ville pou",o3,78.1,94.7,10,False
+"fixes 0,60 / 0,75 / 0,90","Résume en 100 mots maximum, en 3 puces, l'histoire de la Rév",Claude 4.5 Sonnet,26.6,69.6,2,False
+"fixes 0,60 / 0,75 / 0,90",Voici un rapport de 40 pages (collé ci-dessous) : résume les,Gemini 2.5 Flash (Vertex),94.3,81.6,13,False
+"fixes 0,60 / 0,75 / 0,90","À partir de ce contrat complet collé ci-dessous, liste toute",o3,68.9,90.8,2,False
+"fixes 0,60 / 0,75 / 0,90",Analyse ce long article scientifique collé ici et explique s,Gemini 2.5 Flash (Vertex),90.0,86.7,13,False
+"fixes 0,60 / 0,75 / 0,90",Voici le code complet de mon projet (3000 lignes) : trouve p,Gemini 2.5 Flash (Vertex),83.1,81.6,11,False
+"fixes 0,60 / 0,75 / 0,90",Écris un programme Python qui simule le mouvement d'un pendu,Gemini 2.5 Flash (Vertex),96.6,84.3,15,False
+"fixes 0,60 / 0,75 / 0,90",Écris une fonction qui calcule le n-ième nombre de Fibonacci,Gemini 2.5 Flash (Vertex),96.6,76.5,13,False
+"fixes 0,60 / 0,75 / 0,90",Je suis pressé : quelle est la formule de l'aire d'un cercle,DeepSeek V3 (DeepSeek),78.6,60.3,1,False
+"fixes 0,60 / 0,75 / 0,90",Raconte-moi une histoire courte pour endormir un enfant de 5,GPT-5.1,53.5,61.4,7,False
+"fixes 0,60 / 0,75 / 0,90",Merci beaucoup pour ton aide !,Llama 4 Maverick,98.1,25.7,71,False
+quantiles 25 / 50 / 80 (retenu),"Bonjour, comment tu vas ?",Llama 4 Maverick,98.1,25.7,71,False
+quantiles 25 / 50 / 80 (retenu),Quelle est la capitale de l'Australie ?,Llama 4 Maverick,98.1,25.7,36,False
+quantiles 25 / 50 / 80 (retenu),Donne-moi trois idées de cadeau pour l'anniversaire de ma mè,Llama 4 Maverick,98.1,25.7,36,False
+quantiles 25 / 50 / 80 (retenu),Rédige un e-mail poli pour demander un délai à mon professeu,Gemini 2.5 Flash (Vertex),83.1,38.6,22,False
+quantiles 25 / 50 / 80 (retenu),Explique les causes de la Première Guerre mondiale.,Gemini 2.5 Flash (Vertex),90.0,38.6,19,False
+quantiles 25 / 50 / 80 (retenu),Rédige un plan détaillé de dissertation sur la liberté d'exp,GPT-5 (medium),14.9,71.2,3,False
+quantiles 25 / 50 / 80 (retenu),Traduis en anglais : « Le train part à huit heures. »,Llama 4 Maverick,98.1,25.7,36,False
+quantiles 25 / 50 / 80 (retenu),Urgent : comment dire « merci pour votre patience » en espag,Llama 4 Maverick,98.1,25.7,13,False
+quantiles 25 / 50 / 80 (retenu),Quels conseils pour bien préparer un entretien d'embauche ?,Gemini 2.5 Flash (Vertex),83.1,38.6,22,False
+quantiles 25 / 50 / 80 (retenu),Écris une fonction Python qui inverse une chaîne de caractèr,Llama 4 Maverick,99.8,44.4,45,False
+quantiles 25 / 50 / 80 (retenu),Corrige cette erreur : TypeError: 'NoneType' object is not s,Gemini 2.5 Flash (Vertex),96.6,77.8,25,False
+quantiles 25 / 50 / 80 (retenu),"Écris une API REST en FastAPI avec authentification JWT, bas",o4-mini (high),92.9,100.0,2,False
+quantiles 25 / 50 / 80 (retenu),Explique la différence entre une liste et un tuple en Python,Llama 4 Maverick,99.8,44.4,45,False
+quantiles 25 / 50 / 80 (retenu),Implémente l'algorithme de Dijkstra en C++ avec un tas binai,Gemini 2.5 Pro (AI Studio),94.4,88.9,5,False
+quantiles 25 / 50 / 80 (retenu),"Vite, une requête SQL pour compter les clients par ville !",Llama 4 Maverick,99.8,44.4,22,False
+quantiles 25 / 50 / 80 (retenu),Écris un script bash qui sauvegarde un dossier chaque nuit a,Gemini 2.5 Flash (Vertex),96.6,77.8,25,False
+quantiles 25 / 50 / 80 (retenu),Combien font 17 × 23 ?,Llama 4 Maverick,99.8,19.6,33,False
+quantiles 25 / 50 / 80 (retenu),Résous l'équation 2x² - 5x + 3 = 0.,Llama 4 Maverick,99.8,19.6,33,False
+quantiles 25 / 50 / 80 (retenu),"Calcule l'intégrale de x·e^x entre 0 et 1, avec les étapes.",Gemini 2.5 Flash (Vertex),96.6,75.3,18,False
+quantiles 25 / 50 / 80 (retenu),Démontre qu'il existe une infinité de nombres premiers de la,Gemini 2.5 Pro (AI Studio),94.4,90.7,5,False
+quantiles 25 / 50 / 80 (retenu),Combien de façons de placer 8 tours sur un échiquier sans qu,Gemini 2.5 Flash (Vertex),96.6,75.3,18,False
+quantiles 25 / 50 / 80 (retenu),"Urgent : 15 % de remise sur 84 €, ça fait combien ?",Llama 4 Maverick,99.8,19.6,13,False
+quantiles 25 / 50 / 80 (retenu),Pourquoi le ciel est-il bleu ?,Llama 4 Maverick,99.1,76.1,47,False
+quantiles 25 / 50 / 80 (retenu),Explique le fonctionnement de l'ARN messager dans la synthès,Llama 4 Maverick,98.8,76.1,26,False
+quantiles 25 / 50 / 80 (retenu),Explique l'intrication quantique et le théorème de Bell à un,Gemini 2.5 Pro (AI Studio),89.0,95.4,8,False
+quantiles 25 / 50 / 80 (retenu),Quelle est la différence entre un virus et une bactérie ?,Llama 4 Maverick,99.1,76.1,47,False
+quantiles 25 / 50 / 80 (retenu),Calcule l'énergie cinétique d'une voiture de 1200 kg roulant,Llama 4 Maverick,99.8,48.1,32,False
+quantiles 25 / 50 / 80 (retenu),Décris le mécanisme de réaction SN2 et les facteurs qui infl,Llama 4 Maverick,98.8,76.1,26,False
+quantiles 25 / 50 / 80 (retenu),"Écris un poème de exactement 4 vers, chacun de 8 syllabes, s",o3,78.1,94.7,9,False
+quantiles 25 / 50 / 80 (retenu),"Donne-moi 5 mots commençant par « pr », en liste numérotée, ",Llama 4 Maverick,99.4,57.3,38,False
+quantiles 25 / 50 / 80 (retenu),"Réponds uniquement en JSON avec les clés nom, age, ville pou",Llama 3.3 70B,97.0,62.7,26,False
+quantiles 25 / 50 / 80 (retenu),"Résume en 100 mots maximum, en 3 puces, l'histoire de la Rév",Grok 3 mini Reasoning (high),83.8,54.2,25,False
+quantiles 25 / 50 / 80 (retenu),Voici un rapport de 40 pages (collé ci-dessous) : résume les,Llama 4 Maverick,99.0,60.5,19,False
+quantiles 25 / 50 / 80 (retenu),"À partir de ce contrat complet collé ci-dessous, liste toute",Gemini 2.5 Pro (AI Studio),91.9,86.8,8,False
+quantiles 25 / 50 / 80 (retenu),Analyse ce long article scientifique collé ici et explique s,Llama 4 Maverick,98.3,69.2,18,False
+quantiles 25 / 50 / 80 (retenu),Voici le code complet de mon projet (3000 lignes) : trouve p,Gemini 2.5 Flash (Vertex),83.1,81.6,17,False
+quantiles 25 / 50 / 80 (retenu),Écris un programme Python qui simule le mouvement d'un pendu,Gemini 2.5 Flash (Vertex),96.6,84.3,25,False
+quantiles 25 / 50 / 80 (retenu),Écris une fonction qui calcule le n-ième nombre de Fibonacci,Gemini 2.5 Flash (Vertex),96.6,76.5,18,False
+quantiles 25 / 50 / 80 (retenu),Je suis pressé : quelle est la formule de l'aire d'un cercle,Llama 4 Maverick,99.8,19.6,13,False
+quantiles 25 / 50 / 80 (retenu),Raconte-moi une histoire courte pour endormir un enfant de 5,Llama 4 Maverick,97.5,25.7,32,False
+quantiles 25 / 50 / 80 (retenu),Merci beaucoup pour ton aide !,Llama 4 Maverick,98.1,25.7,71,False
+quantiles 50 / 70 / 90 (strict),"Bonjour, comment tu vas ?",Llama 4 Maverick,98.1,25.7,71,False
+quantiles 50 / 70 / 90 (strict),Quelle est la capitale de l'Australie ?,Grok 3 mini Reasoning (high),83.8,45.7,24,False
+quantiles 50 / 70 / 90 (strict),Donne-moi trois idées de cadeau pour l'anniversaire de ma mè,Grok 3 mini Reasoning (high),83.8,45.7,24,False
+quantiles 50 / 70 / 90 (strict),Rédige un e-mail poli pour demander un délai à mon professeu,GPT-5.1,53.5,61.4,11,False
+quantiles 50 / 70 / 90 (strict),Explique les causes de la Première Guerre mondiale.,GPT-5.1,72.3,61.4,10,False
+quantiles 50 / 70 / 90 (strict),Rédige un plan détaillé de dissertation sur la liberté d'exp,Claude 4.1 Opus,0.0,100.0,2,False
+quantiles 50 / 70 / 90 (strict),Traduis en anglais : « Le train part à huit heures. »,Grok 3 mini Reasoning (high),83.8,45.7,24,False
+quantiles 50 / 70 / 90 (strict),Urgent : comment dire « merci pour votre patience » en espag,GPT-5.1,67.5,61.4,3,False
+quantiles 50 / 70 / 90 (strict),Quels conseils pour bien préparer un entretien d'embauche ?,GPT-5.1,53.5,61.4,11,False
+quantiles 50 / 70 / 90 (strict),Écris une fonction Python qui inverse une chaîne de caractèr,Grok 3 mini Reasoning (high),97.9,77.8,28,False
+quantiles 50 / 70 / 90 (strict),Corrige cette erreur : TypeError: 'NoneType' object is not s,Gemini 2.5 Flash (Vertex),96.6,77.8,13,False
+quantiles 50 / 70 / 90 (strict),"Écris une API REST en FastAPI avec authentification JWT, bas",o4-mini (high),92.9,100.0,1,False
+quantiles 50 / 70 / 90 (strict),Explique la différence entre une liste et un tuple en Python,Grok 3 mini Reasoning (high),97.9,77.8,28,False
+quantiles 50 / 70 / 90 (strict),Implémente l'algorithme de Dijkstra en C++ avec un tas binai,Kimi K2 Thinking,82.2,94.4,1,False
+quantiles 50 / 70 / 90 (strict),"Vite, une requête SQL pour compter les clients par ville !",o1-mini,97.6,64.4,6,False
+quantiles 50 / 70 / 90 (strict),Écris un script bash qui sauvegarde un dossier chaque nuit a,Gemini 2.5 Flash (Vertex),96.6,77.8,13,False
+quantiles 50 / 70 / 90 (strict),Combien font 17 × 23 ?,Grok 3 mini Reasoning (high),97.9,87.6,20,False
+quantiles 50 / 70 / 90 (strict),Résous l'équation 2x² - 5x + 3 = 0.,Grok 3 mini Reasoning (high),97.9,87.6,20,False
+quantiles 50 / 70 / 90 (strict),"Calcule l'intégrale de x·e^x entre 0 et 1, avec les étapes.",Grok 3 mini Reasoning (high) Fast,93.7,87.6,10,False
+quantiles 50 / 70 / 90 (strict),Démontre qu'il existe une infinité de nombres premiers de la,Kimi K2 Thinking,82.2,97.9,2,False
+quantiles 50 / 70 / 90 (strict),Combien de façons de placer 8 tours sur un échiquier sans qu,Grok 3 mini Reasoning (high) Fast,93.7,87.6,10,False
+quantiles 50 / 70 / 90 (strict),"Urgent : 15 % de remise sur 84 €, ça fait combien ?",DeepSeek V3 (DeepSeek),78.6,60.3,1,False
+quantiles 50 / 70 / 90 (strict),Pourquoi le ciel est-il bleu ?,Llama 4 Maverick,99.1,76.1,29,False
+quantiles 50 / 70 / 90 (strict),Explique le fonctionnement de l'ARN messager dans la synthès,Gemini 2.5 Flash (Vertex),92.2,89.8,15,False
+quantiles 50 / 70 / 90 (strict),Explique l'intrication quantique et le théorème de Bell à un,Gemini 2.5 Pro (AI Studio),89.0,95.4,3,False
+quantiles 50 / 70 / 90 (strict),Quelle est la différence entre un virus et une bactérie ?,Llama 4 Maverick,99.1,76.1,29,False
+quantiles 50 / 70 / 90 (strict),Calcule l'énergie cinétique d'une voiture de 1200 kg roulant,Grok 3 mini Reasoning (high),97.9,89.2,20,False
+quantiles 50 / 70 / 90 (strict),Décris le mécanisme de réaction SN2 et les facteurs qui infl,Gemini 2.5 Flash (Vertex),92.2,89.8,15,False
+quantiles 50 / 70 / 90 (strict),"Écris un poème de exactement 4 vers, chacun de 8 syllabes, s",o3,78.1,94.7,4,False
+quantiles 50 / 70 / 90 (strict),"Donne-moi 5 mots commençant par « pr », en liste numérotée, ",Llama 3.3 70B,97.0,62.7,26,False
+quantiles 50 / 70 / 90 (strict),"Réponds uniquement en JSON avec les clés nom, age, ville pou",o3,78.1,94.7,12,False
+quantiles 50 / 70 / 90 (strict),"Résume en 100 mots maximum, en 3 puces, l'histoire de la Rév",o3,32.5,75.5,10,False
+quantiles 50 / 70 / 90 (strict),Voici un rapport de 40 pages (collé ci-dessous) : résume les,Gemini 2.5 Flash (Vertex),94.3,81.6,12,False
+quantiles 50 / 70 / 90 (strict),"À partir de ce contrat complet collé ci-dessous, liste toute",o3,68.9,90.8,3,False
+quantiles 50 / 70 / 90 (strict),Analyse ce long article scientifique collé ici et explique s,Gemini 2.5 Flash (Vertex),90.0,86.7,8,False
+quantiles 50 / 70 / 90 (strict),Voici le code complet de mon projet (3000 lignes) : trouve p,Gemini 2.5 Flash (Vertex),83.1,81.6,8,False
+quantiles 50 / 70 / 90 (strict),Écris un programme Python qui simule le mouvement d'un pendu,Gemini 2.5 Flash (Vertex),96.6,84.3,13,False
+quantiles 50 / 70 / 90 (strict),Écris une fonction qui calcule le n-ième nombre de Fibonacci,Grok 3 mini Reasoning (high) Fast,93.7,82.7,9,False
+quantiles 50 / 70 / 90 (strict),Je suis pressé : quelle est la formule de l'aire d'un cercle,DeepSeek V3 (DeepSeek),78.6,60.3,1,False
+quantiles 50 / 70 / 90 (strict),Raconte-moi une histoire courte pour endormir un enfant de 5,Gemini 2.5 Flash (Vertex),83.1,38.6,22,False
+quantiles 50 / 70 / 90 (strict),Merci beaucoup pour ton aide !,Llama 4 Maverick,98.1,25.7,71,False

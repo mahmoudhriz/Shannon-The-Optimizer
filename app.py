@@ -33,7 +33,7 @@ def afficher_details(meta):
     g = d["gains"]
     st.caption(f"**Modèle choisi : {d['choix']}** · gain estimé vs {d['reference']} : "
                f"carbone −{g['carbone_g']} %, énergie −{g['energie_wh']} %, eau −{g['eau_ml']} % · "
-               f"compétence conservée {g['competence_conservee']} %")
+               f"compétence conservée {g['competence_conservee'] if g['competence_conservee'] is not None else 'n/d'} %")
     rep = meta["reponse"]
     if rep["repondu_par"] != d["choix"]:
         st.warning(f"Le modèle choisi ({d['choix']}) n'est pas accessible par API. "
@@ -48,7 +48,8 @@ def afficher_details(meta):
         st.markdown("**Formulaire du classificateur** "
                     f"({a['modele']}, {a['duree_s']} s, JSON {'valide' if a['json_valide'] else 'invalide → défaut'})")
         st.json(f)
-        seuils = ", ".join(f"{c} ≥ {C.SEUILS[n]:.2f}" for c, n in d["besoins"].items())
+        seuils = (", ".join(f"{c} ≥ {v:.2f}" for c, v in d["seuils"].items())
+                  or "question triviale : tout modèle admissible")
         st.markdown(f"**Règles** : {seuils} (score normalisé) · délai max {d['delai_max']:.0f} s · "
                     f"longueur {d['tokens']} tokens · {len(d['candidats'])} candidats")
         t = d["table"].copy()
