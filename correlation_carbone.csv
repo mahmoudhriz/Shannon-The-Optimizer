@@ -1,0 +1,79 @@
+,Mean Combined Carbon (gCO2e)
+Gasoline Car Equiv. – 50B Prompts (TonsCO2e),0.9999999309997404
+Carbon Emissions of 100 Billion Prompts (TonsCO2e),0.9999998919995954
+Carbon Emissions of 50 Billion Prompts (TonsCO2e),0.9999998889995838
+Carbon Emissions of 1 Billion Prompts (TonsCO2e),0.9999998169993309
+Gasoline Car Equiv. – 100B Prompts (TonsCO2e),0.9999998079992749
+Gasoline Car Equiv. – 1B Prompts (TonsCO2e),0.99999975099908
+Mean Max Carbon (gCO2e),0.9998045972828739
+Mean Min Carbon (gCO2e),0.9997131299119038
+Mean Max Energy (Wh),0.9927275231791064
+University Energy Equiv. – 50B Prompts (MWh),0.9921051165047152
+Mean Combined Energy (Wh),0.9921050269307105
+Energy Consumption of 1 Billion Prompts (MWh),0.9921049610725795
+University Energy Equiv. – 1B Prompts (MWh),0.9921049431198846
+Energy Consumption of 50 Billion Prompts (MWh),0.9921049247882221
+Household Energy Equiv. – 50B Prompts (MWh),0.9921048768354157
+Household Energy Equiv. – 1B Prompts (MWh),0.9921048745696617
+Mean Min Energy (Wh),0.9908721930901975
+"Mean Min Water (Site & Source, mL)",0.9803812463511992
+Olympic Swimming Pools Equiv. – 100B Prompts (kL),0.9794588619025956
+Olympic Swimming Pools Equiv. – 1B Prompts (kL),0.9794587660871017
+Olympic Swimming Pools Equiv. – 50B Prompts (kL),0.9794587160112678
+People Annual Drinking Water Equiv. – 1B Prompts (kL),0.979458673209997
+People Annual Drinking Water Equiv. – 50B Prompts (kL),0.9794586236887872
+Water Consumption of 100 Billion Prompts (Kiloliter),0.9794586143190073
+"Mean Combined Water (Site & Source, mL)",0.9794586050724762
+People Annual Drinking Water Equiv. – 100B Prompts (kL),0.9794585788734936
+Water Consumption of 50 Billion Prompts (Kiloliter),0.9794585643048105
+Water Consumption of 1 Billion Prompts (Kiloliter),0.979458560996676
+"Mean Max Water (Site, mL)",0.9790076133205349
+"Mean Max Water (Site & Source, mL)",0.9784249907193905
+"Mean Combined Water (Site, mL)",0.978170236688302
+"Mean Min Water (Site, mL)",0.9767858783166775
+"Mean Min Water (Source, mL)",0.9763363871545426
+"Mean Combined Water (Source, mL)",0.9752150506264937
+"Mean Max Water (Source, mL)",0.9741451512594954
+Energy Consumption of 100 Billion Prompts (MWh),0.9084374310176099
+Household Energy Equiv. – 100B Prompts (MWh),0.9084374310176099
+University Energy Equiv. – 100B Prompts (MWh),0.9084374310176099
+"Std Combined Water (Site & Source, mL)",0.8151352472707079
+"Std Combined Water (Source, mL)",0.8146756438107983
+"Std Min Water (Site & Source, mL)",0.8107251869197571
+"Std Min Water (Source, mL)",0.8101034461107044
+"Std Max Water (Site & Source, mL)",0.8077645688510112
+"Std Max Water (Source, mL)",0.807585122942818
+Std Combined Carbon (gCO2e),0.8016676692055222
+Std Min Carbon (gCO2e),0.7987176834015411
+Std Max Carbon (gCO2e),0.7975210374105959
+Std Combined Energy (Wh),0.7941946456151242
+Std Min Energy (Wh),0.7894765808007123
+Std Max Energy (Wh),0.7889728372297621
+Atlantic Flight Equiv. – 1B Prompts (TonsCO2e),0.7778939485433826
+Atlantic Flight Equiv. – 50B Prompts (TonsCO2e),0.7778939155463956
+Atlantic Flight Equiv. – 100B Prompts (TonsCO2e),0.7778938758799285
+"Std Combined Water (Site, mL)",0.7743774553091212
+"Std Min Water (Site, mL)",0.770023314294698
+"Std Max Water (Site, mL)",0.7699005214864568
+P75First Chunk (s),0.6622383535869428
+MedianFirst Chunk (s),0.6621942038409652
+P25First Chunk (s),0.6551295430999079
+P5First Chunk (s),0.639528571441608
+P95First Chunk (s),0.6350399679886891
+First AnswerToken (s),0.6130675237974001
+P25Tokens/s,-0.5903199258764547
+P5Tokens/s,-0.5880018531953373
+MedianTokens/s,-0.5685020451577453
+P75Tokens/s,-0.5385608737820295
+Non-GPU Power Utilization,0.5041179321655406
+Max GPU Power Utilization,0.4978347730554598
+P95Tokens/s,-0.49765667659737145
+Min GPU Power Utilization,0.47683983853347867
+Artificial Analysis Intelligence Index,0.3955409645668736
+Query Length,0.31640010908040794
+WUE (Site),0.27198649417881066
+CIF,0.2504087439552548
+WUE (Source),0.07362397111599879
+GPUs Power Draw,0.06857774609400714
+Non-GPUs Power Draw,0.06857774609400714
+PUE,0.0558562886183455

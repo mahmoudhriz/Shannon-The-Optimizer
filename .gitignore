@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+# Gros fichiers (> 50 Mo) : à télécharger séparément, voir README
+master_environmental_dataset.csv
+data_propre.csv

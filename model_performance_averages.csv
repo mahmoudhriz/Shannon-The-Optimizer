@@ -1,0 +1,83 @@
+Model,Math 500 (Competition Math),AIME 2024 (Competition Math),HumanEval (Coding),𝜏²-Bench Telecom (Agentic Tool Use),AA-LCR (Long Context Reasoning),Terminal-Bench Hard (Agentic Coding & Terminal Use),Artificial Analysis Intelligence Index
+Claude 3 Haiku,,,,,,,12.0
+Claude 3 Opus,,,,,,,
+Claude 3.5 Haiku,,,,,,,19.0
+Claude 3.5 Sonnet (Oct),,,,,,,
+Claude 3.7 Sonnet,,,,,,,50.0
+Claude 4 Opus,,,,,,,54.0
+Claude 4 Sonnet,,,,,,,44.75763546798029
+Claude 4.1 Opus,,,,,,,59.0
+Claude 4.5 Haiku,,,,,,,40.43058823529412
+Claude 4.5 Sonnet,,,,,,,46.737647058823526
+DeepSeek R1 (Azure),,,,,,,35.05418719211823
+DeepSeek R1 (DeepSeek),,,,,,,53.0
+DeepSeek R1 (DeepSeek) [128k],,,,,,,57.604651162790695
+DeepSeek R1 (DeepSeek) [64k],,,,,,,52.0
+DeepSeek V3 (Azure),,,,,,,28.133004926108374
+DeepSeek V3 (DeepSeek),,,,,,,36.96057347670251
+DeepSeek V3.2,,,,,,,46.802919708029194
+DeepSeek V3.2 Exp,,,,,,,37.77858880778589
+DeepSeek V3.2 Speciale,,,,,,,59.0
+GPT-3.5 Turbo,,,,,,,
+GPT-4,,,,,,,
+GPT-4 Turbo,,,,,,,
+GPT-4.1,,,,,,,31.476847290640393
+GPT-4.1 mini,,,,,,,29.058300395256918
+GPT-4.1 nano,,,,,,,17.591549295774648
+GPT-4o (Aug),,,,,,,19.0
+GPT-4o (ChatGPT),,,,,,,
+GPT-4o (Mar),,,,,,,
+GPT-4o (May),,,,,,,
+GPT-4o (Nov),,,,,,,20.482905982905983
+GPT-4o mini,,,,,,,
+GPT-5 (high),,,,,,,51.77268093781855
+GPT-5 (low),,,,,,,46.19180819180819
+GPT-5 (medium),,,,,,,49.30434782608695
+GPT-5 (minimal),,,,,,,29.970941883767534
+GPT-5 mini (high),,,,,,,47.83959390862944
+GPT-5 mini (medium),,,,,,,45.87225548902195
+GPT-5 mini (minimal),,,,,,,27.585585585585587
+GPT-5 nano (high),,,,,,,34.072375127421
+GPT-5 nano (medium),,,,,,,32.89665653495441
+GPT-5 nano (minimal),,,,,,,18.457323498419388
+GPT-5.1,,,,,,,43.0
+GPT-5.1 (high),,,,,,,70.0
+Gemini 2.5 Flash (Vertex),,,,,,,34.66699507389163
+Gemini 2.5 Pro (AI Studio),,,,,,,42.263319672131146
+Gemini 2.5 Pro (AI_Studio),,,,,,,60.0
+Gemini 2.5 Pro Vertex,,,,,,,42.60201005025126
+Grok 3,,,,,,,
+Grok 3 Fast,,,,,,,30.072668112798265
+Grok 3 mini Reasoning (high),,,,,,,40.043392504930964
+Grok 3 mini Reasoning (high) Fast,,,,,,,40.043392504930964
+Grok 3 mini Reasoning (low),,,,,,,
+Grok 3 mini Reasoning (low) Fast,,,,,,,
+Grok 4,,,,,,,52.59799713876967
+Kimi K2 Thinking,,,,,,,43.020325203252035
+Llama 3 70B,,,,,,,9.0
+Llama 3 8B,,,,,,,6.0
+Llama 3.1 405B Latency Optimized,,,,,,,20.178068410462778
+Llama 3.1 405B Standard,,,,,,,20.681818181818183
+Llama 3.1 70B Latency Optimized,,,,,,,15.638084632516703
+Llama 3.1 70B Standard,,,,,,,15.638084632516703
+Llama 3.1 8B,,,,,,,13.631631631631631
+Llama 3.2 11B (Vision),,,,,,,11.325342465753424
+Llama 3.2 1B,,,,,,,6.848225214198286
+Llama 3.2 3B,,,,,,,
+Llama 3.2 90B (Vision),,,,,,,
+Llama 3.3 70B,,,,,,,18.544827586206896
+Llama 4 Maverick,,,,,,,23.829556650246307
+Llama 4 Scout,,,,,,,18.43349753694581
+Mistral Large 2 (AWS),,,,,,,
+Mistral Large 2 (Azure),,,,,,,25.40963855421687
+Mistral Large 2 (Nov),,,,,,,26.964285714285715
+Mistral Medium 3,,,,,,,23.25556858147714
+Mistral NeMo,,,,,,,
+Mistral Small (Feb),,,,,,,
+o1,,,,,,,31.0
+o1-mini,,,,,,,
+o3,,,,,,,47.03850267379679
+o3-mini,,,,,,,
+o3-mini (high),,,,,,,25.0
+o3-pro,,,,,,,
+o4-mini (high),,,,,,,41.169868554095046

@@ -1,0 +1,106 @@
+modele,competence
+Claude 3 Haiku,maths
+Claude 3 Opus,maths
+Claude 3 Opus,instructions
+Claude 3 Opus,long_document
+Claude 3 Opus,general
+Claude 3.5 Haiku,maths
+Claude 3.5 Sonnet (Oct),maths
+Claude 3.5 Sonnet (Oct),instructions
+Claude 3.5 Sonnet (Oct),long_document
+Claude 3.5 Sonnet (Oct),general
+DeepSeek R1 (DeepSeek),code
+DeepSeek R1 (DeepSeek),science
+DeepSeek R1 (DeepSeek),maths
+DeepSeek R1 (DeepSeek),instructions
+DeepSeek R1 (DeepSeek) [64k],code
+DeepSeek R1 (DeepSeek) [64k],science
+DeepSeek R1 (DeepSeek) [64k],maths
+DeepSeek R1 (DeepSeek) [64k],instructions
+GPT-3.5 Turbo,code
+GPT-3.5 Turbo,maths
+GPT-3.5 Turbo,instructions
+GPT-3.5 Turbo,long_document
+GPT-3.5 Turbo,general
+GPT-4,code
+GPT-4,science
+GPT-4,maths
+GPT-4,instructions
+GPT-4,long_document
+GPT-4,general
+GPT-4 Turbo,science
+GPT-4 Turbo,maths
+GPT-4 Turbo,instructions
+GPT-4 Turbo,long_document
+GPT-4 Turbo,general
+GPT-4o (Aug),maths
+GPT-4o (ChatGPT),code
+GPT-4o (ChatGPT),maths
+GPT-4o (ChatGPT),instructions
+GPT-4o (ChatGPT),general
+GPT-4o (Mar),instructions
+GPT-4o (Mar),long_document
+GPT-4o (Mar),general
+GPT-4o (May),maths
+GPT-4o (May),instructions
+GPT-4o (May),long_document
+GPT-4o (May),general
+GPT-4o mini,long_document
+GPT-4o mini,general
+Gemini 2.5 Pro (AI_Studio),code
+Gemini 2.5 Pro (AI_Studio),science
+Gemini 2.5 Pro (AI_Studio),maths
+Gemini 2.5 Pro (AI_Studio),instructions
+Grok 3,code
+Grok 3,science
+Grok 3,maths
+Grok 3,instructions
+Grok 3,long_document
+Grok 3,general
+Grok 3 mini Reasoning (low),code
+Grok 3 mini Reasoning (low),science
+Grok 3 mini Reasoning (low),maths
+Grok 3 mini Reasoning (low),instructions
+Grok 3 mini Reasoning (low),long_document
+Grok 3 mini Reasoning (low),general
+Grok 3 mini Reasoning (low) Fast,code
+Grok 3 mini Reasoning (low) Fast,science
+Grok 3 mini Reasoning (low) Fast,maths
+Grok 3 mini Reasoning (low) Fast,instructions
+Grok 3 mini Reasoning (low) Fast,long_document
+Grok 3 mini Reasoning (low) Fast,general
+Llama 3 70B,maths
+Llama 3 8B,maths
+Llama 3.2 3B,general
+Llama 3.2 90B (Vision),maths
+Llama 3.2 90B (Vision),instructions
+Llama 3.2 90B (Vision),long_document
+Llama 3.2 90B (Vision),general
+Mistral Large 2 (AWS),general
+Mistral Large 2 (Nov),code
+Mistral Large 2 (Nov),science
+Mistral Large 2 (Nov),maths
+Mistral Large 2 (Nov),instructions
+Mistral NeMo,maths
+Mistral NeMo,instructions
+Mistral NeMo,long_document
+Mistral NeMo,general
+Mistral Small (Feb),maths
+Mistral Small (Feb),instructions
+Mistral Small (Feb),long_document
+Mistral Small (Feb),general
+o1,maths
+o1-mini,maths
+o1-mini,instructions
+o1-mini,long_document
+o1-mini,general
+o3-mini,maths
+o3-mini,instructions
+o3-mini,long_document
+o3-mini,general
+o3-mini (high),maths
+o3-pro,code
+o3-pro,maths
+o3-pro,instructions
+o3-pro,long_document
+o3-pro,general
