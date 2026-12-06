@@ -42,6 +42,6 @@ sample = df.sample(min(1000, len(df)), random_state=42)
 cols = [c for c in useful if sample[c].notna().sum() >= 100 and sample[c].nunique() > 1]
 corr = sample[cols + [TARGET]].corr(method="spearman", min_periods=100)
 rank = corr[TARGET].drop(TARGET).dropna().sort_values(key=abs, ascending=False)
-rank.to_csv("correlation_utile.csv")
+# (corrélations affichées seulement, pas de fichier écrit)
 print(f"\nCorrelations avec {TARGET}")
 print(rank.round(2).to_string())
