@@ -50,8 +50,9 @@ def table_impacts(tokens):
 def evaluer(formulaire, seuils=None):
     """Retourne un dict : choix, candidats (DataFrame), référence, gains, alertes.
     seuils : résultat de calculer_seuils() (par défaut, la règle de config.py)."""
-    scores, sources, _ = charger()
+    scores, sources, impacts = charger()
     seuils = seuils or calculer_seuils()
+    tous = sorted(impacts["modele"].unique())
     length = formulaire.get("length", "Medium")
     tokens = C.LONGUEURS.get(length, C.LONGUEURS["Medium"])
     demande = besoins(formulaire)
@@ -65,7 +66,15 @@ def evaluer(formulaire, seuils=None):
     comps = list(demande) or ["general"]
     tab = imp.join(scores.reindex(columns=comps), how="left")
     tab["passe_seuils"] = True
+    raisons = {m: [("impact", f"impact absent à {tokens} tokens")] for m in tous if m not in tab.index}
     if not triviale:
+        for m, r in tab.iterrows():
+            for c, note in demande.items():
+                if pd.isna(r[c]):
+                    raisons.setdefault(m, []).append(("compétence", f"score {c} absent"))
+                elif r[c] < seuils[c][note]:
+                    raisons.setdefault(m, []).append(
+                        ("compétence", f"{c} {r[c]:.2f} < seuil {seuils[c][note]:.2f}"))
         # Modèle sans score pour une compétence demandée : non retenu
         tab = tab.dropna(subset=comps)
         for c, note in demande.items():
@@ -86,13 +95,24 @@ def evaluer(formulaire, seuils=None):
     reference = tab["score_moyen"].idxmax()
     gains = calculer_gains(tab, choix, reference)
 
+    # Modèles éliminés et raison (compétence d'abord, puis délai)
+    for m, r in tab.iterrows():
+        if not r["passe_delai"] and m not in raisons:
+            raisons[m] = [("délai", f"premier token {r['delai_s']:.1f} s > {delai_max:.0f} s")]
+    retenus = set(candidats.index) | {choix}
+    elimines = pd.DataFrame(
+        [{"modele": m, "type": rs[0][0], "raison": " ; ".join(t for _, t in rs)}
+         for m, rs in raisons.items() if m not in retenus],
+        columns=["modele", "type", "raison"]).sort_values(["type", "modele"])
+
     colonnes = comps + ["score_moyen", "impact", "carbone_g", "energie_wh", "eau_ml",
                         "delai_s", "passe_seuils", "passe_delai"]
     tab = tab[colonnes].sort_values(["passe_seuils", "impact"], ascending=[False, True])
     src = sources.reindex(index=[choix], columns=comps).iloc[0].to_dict()
     seuils_utilises = {c: round(seuils[c][n], 3) for c, n in demande.items()}
     return {"choix": choix, "tokens": tokens, "besoins": demande, "triviale": triviale,
-            "seuils": seuils_utilises, "delai_max": delai_max,
+            "seuils": seuils_utilises, "delai_max": delai_max, "n_total": len(tous),
+            "elimines": elimines,
             "candidats": candidats.index.tolist(), "table": tab, "reference": reference,
             "gains": gains, "sources_choix": src, "alertes": alertes}
 

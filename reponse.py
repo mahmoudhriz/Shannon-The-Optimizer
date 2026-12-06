@@ -38,7 +38,7 @@ def _openrouter(modele, messages, length):
 
 
 def _ollama(messages, length, modele=None):
-    modele = modele or C.SLM_MODELE
+    modele = modele or C.MODELE_LOCAL_REPONSE
     r = requests.post(f"{C.OLLAMA_URL}/api/chat", timeout=300, json={
         "model": modele, "messages": messages, "stream": False, "think": False,
         "options": {"num_predict": max_tokens(length)}})
@@ -48,9 +48,17 @@ def _ollama(messages, length, modele=None):
                                      "completion_tokens": d.get("eval_count")}
 
 
-def repondre(historique, decision, length, sobriete=True):
-    """historique : liste de messages {role, content}. Retourne un dict."""
+def repondre(historique, decision, length, sobriete=True, demo=None):
+    """historique : liste de messages {role, content}. Retourne un dict.
+    demo (par défaut config.DEMO_MODE) : aucun appel API, le modèle local répond."""
+    demo = C.DEMO_MODE if demo is None else demo
     messages = ([{"role": "system", "content": prompt_sobriete(length)}] if sobriete else []) + historique
+    if demo:
+        debut = time.time()
+        texte, usage = _ollama(messages, length, C.MODELE_LOCAL_REPONSE)
+        return {"texte": texte, "repondu_par": f"{C.MODELE_LOCAL_REPONSE} (local, Ollama)",
+                "usage": usage, "local": True, "demo": True,
+                "duree_s": round(time.time() - debut, 1), "erreurs": []}
     essais = [decision["choix"]] + [m for m in decision["table"].index
                                     if m in decision["candidats"] and m != decision["choix"]]
     erreurs = []
@@ -60,10 +68,10 @@ def repondre(historique, decision, length, sobriete=True):
             continue
         try:
             texte, usage = _openrouter(modele, messages, length)
-            return {"texte": texte, "repondu_par": modele, "usage": usage, "local": False,
+            return {"texte": texte, "repondu_par": modele, "usage": usage, "local": False, "demo": False,
                     "duree_s": round(time.time() - debut, 1), "erreurs": erreurs}
         except Exception as e:  # on note l'erreur et on passe au suivant
             erreurs.append(f"{modele} : {e}")
-    texte, usage = _ollama(messages, length)
-    return {"texte": texte, "repondu_par": f"{C.SLM_MODELE} (local, Ollama)", "usage": usage,
-            "local": True, "duree_s": round(time.time() - debut, 1), "erreurs": erreurs}
+    texte, usage = _ollama(messages, length, C.MODELE_LOCAL_REPONSE)
+    return {"texte": texte, "repondu_par": f"{C.MODELE_LOCAL_REPONSE} (local, Ollama)", "usage": usage,
+            "local": True, "demo": False, "duree_s": round(time.time() - debut, 1), "erreurs": erreurs}

@@ -63,5 +63,10 @@ RESUME_MODELE = "qwen3.5:2b"
 RESUME_GARDER_ECHANGES = 2   # derniers échanges (question + réponse) conservés tels quels
 
 # --- Réponse ---
+# Mode démo : le modèle choisi n'est PAS appelé (aucun appel payant) ; le modèle local
+# Ollama génère la réponse et l'interface l'indique. False + OPENROUTER_API_KEY dans .env
+# -> le modèle choisi est appelé via OpenRouter.
+DEMO_MODE = True
+MODELE_LOCAL_REPONSE = "qwen3.5:4b"
 MARGE_MAX_TOKENS = 1.5        # max_tokens = n_tokens * marge
 TOKENS_RAISONNEMENT = 2000    # ajoutés pour les modèles qui raisonnent

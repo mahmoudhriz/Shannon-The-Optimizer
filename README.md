@@ -23,7 +23,10 @@ copy .env.example .env      # puis renseigner OPENROUTER_API_KEY
 python build_profiles.py    # requiert data_propre.csv (voir Données)
 streamlit run app.py
 ```
-Sans clé OpenRouter, la réponse est donnée par le modèle local, et l'interface le signale.
+**Mode démo (par défaut, `DEMO_MODE = True` dans `config.py`)** : GreenPick choisit le modèle et affiche ce choix, mais ne l'appelle pas. Il n'y a donc aucun appel payant : la réponse est générée localement par `qwen3.5:4b` (Ollama), et l'interface l'indique clairement.
+Pour appeler réellement le modèle choisi, il faut `DEMO_MODE = False` et `OPENROUTER_API_KEY` dans `.env`. Si le modèle choisi n'est pas proposé sur OpenRouter, c'est le candidat accessible le plus sobre qui répond, et l'interface le signale.
+
+**Interface** : après chaque question, un bandeau affiche le modèle choisi, le nombre de candidats sur 82, les compétences détectées, le carbone, l'énergie et l'eau estimés, ainsi que le gain par rapport au modèle le plus compétent. Un graphique compare ces trois impacts au modèle le plus compétent (base 100). Le panneau « Pourquoi ce modèle ? » contient le formulaire du SLM, les 5 meilleurs candidats et la liste des modèles éliminés avec leur raison (compétence, délai ou impact absent).
 
 ## Données
 | fichier | rôle |
